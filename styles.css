@@ -14,17 +14,32 @@ a {
 
 html, body {
     height: 100%;
+    width: 100%;
 }
 
 :root {
-    --darker-color: rgb(42, 78, 0);
-    --dark-color: rgb(136, 146, 0);
-    --soft-color: rgb(178, 190, 0);
-    --softer-color: rgb(255, 250, 186);
+    --darker-color: rgb(10, 78, 0);
+    --soft-color: rgb(13, 190, 0);
+    --softer-color: rgb(207, 255, 186);
+    --text-contrast-color-lighter: rgb(255, 203, 255);
     --text-contrast-color: rgb(88, 0, 109);
-    --text-contrast-color-2: rgb(244, 201, 255);
-    --text-contrast-color-3: rgb(49, 0, 61);
-    
+    --text-contrast-color-darker: rgb(49, 0, 61);
+}
+body.kratos{
+    --darker-color: rgb(78, 0, 0);
+    --soft-color: rgb(190, 0, 0);
+    --softer-color: rgb(255, 186, 186);
+    --text-contrast-color-lighter: rgb(201, 241, 255);
+    --text-contrast-color: rgb(0, 73, 109);
+    --text-contrast-color-darker: rgb(0, 39, 61);
+}
+body.hades  {
+    --darker-color: rgb(0, 38, 78);
+    --soft-color: rgb(0, 149, 190);
+    --softer-color: rgb(186, 255, 255);
+    --text-contrast-color-lighter: rgb(255, 254, 201);
+    --text-contrast-color: rgb(109, 73, 0);
+    --text-contrast-color-darker: rgb(61, 56, 0);
 }
 
 * {
@@ -48,8 +63,9 @@ svg {
 
 .page {
     height: 100%;
+    width: 100%;
     display: grid;
-    grid-template-columns: 1fr 4fr;
+    grid-template-columns: 1fr 5fr;
     grid-template-rows: auto 1fr;
     grid-template-areas:
         "sidebar header"
@@ -59,7 +75,7 @@ svg {
 .sidebar {
     grid-area: sidebar;
     background-color: var(--darker-color);
-    color: var(--text-contrast-color-2);
+    color: var(--text-contrast-color-lighter);
     .sidebar-inner-wrapper {
         position: sticky;
         top: 0;
@@ -91,7 +107,7 @@ svg {
 }
 
 .header {
-    color: var(--text-contrast-color-3);
+    color: var(--text-contrast-color-darker);
     background-color: var(--softer-color);
     grid-area: header;
     display: grid;
@@ -103,7 +119,7 @@ svg {
 
     input {
         background-color: var(--soft-color);
-        color: var(--text-contrast-color);
+        color: var(--text-contrast-color-lighter);
         padding: 0.4rem 0.7rem;
         /* width: 100%; */
         border: none;
@@ -112,7 +128,7 @@ svg {
 
 
     button {
-        color: var(--text-contrast-color-2);
+        color: var(--text-contrast-color-lighter);
         background-color: var(--darker-color);
         border: none;
         padding: 0.5rem 1.5rem;
@@ -133,7 +149,7 @@ svg {
 }
 .header div:nth-child(2) {
     display: grid;
-    grid-template-columns: auto auto auto;
+    grid-template-columns: auto auto auto auto;
     align-items: center;
     justify-content: end;
     column-gap: 2rem;
@@ -145,6 +161,59 @@ svg {
         background-image: url(https://64.media.tumblr.com/101e466c341c6a51e80d95ea1445c408/52d6b625e7c7e246-9e/s540x810/365d6b84e81a45f56a282e2e72410daae200f44d.png);
         background-size: cover;
         background-position: center;
+    }
+
+    label {
+        position: relative;
+    }
+    select {
+        appearance: base-select;
+        outline: none;
+        border: none;
+        position: absolute;
+        top: 100%;
+        right: 100%;
+        transform: scaleX(0);
+        opacity: 0;
+        transition: opacity 0.3s allow-discrete;
+        padding: 0.5rem 1rem;
+        color: var(--text-contrast-color-lighter);
+        background-color: var(--soft-color);
+        border: 2px solid var(--darker-color);
+    }
+    ::picker(select) {
+        appearance: base-select;
+        border: none;
+        border-radius: 0.5rem;
+        color: var(--text-contrast-color-1);
+        background-color: var(--softer-color);
+        border: 2px solid var(--darker-color);
+    }
+    select button {
+        color: var(--text-contrast-color-1);
+    }
+    select:focus,
+    select:open,
+    label:focus {
+        transform: scaleX(1);
+        opacity: 1;
+        @starting-style {
+            opacity: 0;
+        }
+
+    }
+    select option {
+        color: var(--text-contrast-color-darker);
+        padding: 0.5rem 1rem;
+        transition: 0.5s;
+    }
+    select option:checked {
+        font-weight: bold;
+    }
+    option::checkmark {
+        order: 1;
+        margin-left: auto;
+        content: "☑️";
     }
 }
 
@@ -179,7 +248,7 @@ svg {
 }
 
 .contents {
-    color: var(--text-contrast-color-3);
+    color: var(--text-contrast-color-darker);
     grid-area: contents;
     background-color: var(--soft-color);
     box-shadow: inset 0 0.2rem 0.2rem rgba(0, 0, 0, 0.193);
@@ -287,8 +356,8 @@ svg {
     align-items: center;
     .icon {
         background-color: black;
-        height: 2.5rem;
-        width: 2.5rem;
+        height: 3rem;
+        width: 3rem;
         border-radius: 50%;  
         grid-row: span 2;
     }
@@ -300,9 +369,13 @@ svg {
     }
 }
 
-@media screen and (max-width: 935px) {
+@media screen and (900px < width < 1111px) {
+    div.contents {
+        grid-template-columns: 1fr;
+    }
+}
 
-
+@media screen and (max-width: 900px) {
     .page {
         grid-template-columns: auto 1fr;
     }
@@ -313,11 +386,12 @@ svg {
             left: 100%;
             opacity: 0;
             transform: scaleX(0);
-            transition: all 0.3s;
+            transition: opacity 0.3s;
             background-color: var(--darker-color);
-            color: var(--text-contrast-color-2);
+            color: var(--text-contrast-color-lighter);
             padding: 0.5rem;
             border-radius: 0 0.2rem 0.2rem 0;
+            
         }
 
         .sidebar-inner-wrapper {
@@ -328,27 +402,33 @@ svg {
     .sidebar h2:hover a {
             opacity: 1;
             transform: scaleX(1);
-            @starting-style {
-                opacity: 0;
-                transform: scaleX(0);
-            }
-        }
-    .sidebar:hover .sidebar{
-
     }
 
     .header {
         grid-template-columns: 1fr;
-        grid-template-rows: 3.5rem 1rem minmax(5rem, 1fr);
+        grid-template-rows: 3.5rem minmax(5rem, 1fr) auto;
         justify-items: center;
 
         div:nth-child(2) {
-            gap: 0;
+            z-index: 1; 
+            /* So that div:nth-child(3) doesn't cover the svg's and can be clicked. */
+            
+            grid-template-columns: auto auto;
+            column-gap: 2rem;
+            grid-area: 2 / 1 / 3 / 2;
+            place-self: start end;
         }
-        div:nth-child(2) div,
+
+        div:nth-child(3) {
+            width: 100%;
+            grid-area: 2 / 1 / 3 / 2;
+        }
+
+                div:nth-child(2) div,
         div:nth-child(2) h4 {
             display: none;
         }
+
         div:last-child {
             justify-content: center;
         }
